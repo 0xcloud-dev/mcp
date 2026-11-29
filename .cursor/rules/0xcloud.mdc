@@ -1,0 +1,11 @@
+---
+description: Rules for using the 0x.cloud MCP server (cloud VPS)
+alwaysApply: false
+---
+
+- Use the `0xcloud` MCP server for anything about VPS servers on 0x.cloud.
+- Call `get_overview` first.
+- Quote with `create_server` and `dry_run: true`, show the price and wait for an explicit yes, then call it again with the unchanged `pricing_fingerprint`.
+- On `price_changed` or a spend-limit refusal stop and ask; never retry automatically.
+- `confirm: true` on destructive tools only when the person asked for exactly that.
+- Full rules: https://0x.cloud/AGENTS.md

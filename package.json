@@ -1,0 +1,40 @@
+{
+  "name": "@0xcloud/mcp",
+  "version": "0.2.0",
+  "description": "stdio bridge to the remote MCP server of 0x.cloud: VPS an AI agent buys and runs itself",
+  "mcpName": "cloud.0x/mcp",
+  "type": "module",
+  "bin": {
+    "0xcloud-mcp": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://0x.cloud/ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xcloud-dev/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/0xcloud-dev/mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vps",
+    "cloud",
+    "ai-agent",
+    "hosting",
+    "0x.cloud"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

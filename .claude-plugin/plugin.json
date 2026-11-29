@@ -1,0 +1,12 @@
+{
+  "name": "0xcloud",
+  "version": "0.2.0",
+  "description": "0x.cloud VPS through MCP: quotes, servers, root shell without SSH, spend limits",
+  "author": { "name": "0x.cloud" },
+  "homepage": "https://0x.cloud/ai",
+  "repository": "https://github.com/0xcloud-dev/mcp",
+  "license": "MIT",
+  "mcpServers": {
+    "0xcloud": { "type": "http", "url": "https://0x.cloud/v1/mcp" }
+  }
+}
