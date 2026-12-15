@@ -1,6 +1,6 @@
 {
   "name": "0xcloud",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "0x.cloud VPS through MCP: quotes, servers, root shell without SSH, spend limits",
   "author": { "name": "0x.cloud" },
   "homepage": "https://0x.cloud/ai",

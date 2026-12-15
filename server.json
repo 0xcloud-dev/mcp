@@ -3,7 +3,7 @@
   "name": "cloud.0x/mcp",
   "title": "0x.cloud",
   "description": "VPS an AI agent buys and runs itself: exact quotes, servers, root shell without SSH, spend limits",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "websiteUrl": "https://0x.cloud/ai",
   "repository": {
     "url": "https://github.com/0xcloud-dev/mcp",
@@ -20,7 +20,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@0xcloud/mcp",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "transport": {
         "type": "stdio"
       },

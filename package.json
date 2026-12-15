@@ -1,6 +1,6 @@
 {
   "name": "@0xcloud/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "stdio bridge to the remote MCP server of 0x.cloud: VPS an AI agent buys and runs itself",
   "mcpName": "cloud.0x/mcp",
   "type": "module",

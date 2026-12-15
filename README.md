@@ -1,10 +1,14 @@
 # 0x.cloud MCP
 
-Cloud VPS that an AI agent buys and runs by itself: plans and exact quotes, servers in Frankfurt (Germany), a root shell without SSH, background jobs, files, firewall, snapshots, events to wait on, spend limits and approvals by the owner.
+Cloud VPS that an AI agent buys and runs by itself: plans and exact quotes, servers in Warsaw (Poland) with a public IPv4 and an IPv6 /64 each, a root shell without SSH, background jobs, files, firewall, snapshots, events to wait on, spend limits and approvals by the owner.
 
 - Remote MCP server: `https://0x.cloud/v1/mcp` (Streamable HTTP, JSON-RPC 2.0)
 - Sign-in: OAuth 2.1 (PKCE, dynamic client registration, refresh tokens) or an API key in `Authorization: Bearer`
 - Rules for agents: https://0x.cloud/AGENTS.md
+
+No setup at all: an agent with a terminal needs only the phrase "buy me a server on 0x.cloud, read https://0x.cloud/AGENTS.md" and the plain REST API. MCP is optional.
+
+Plans from €4.49 a month (s1-1 1 vCPU / 1 GB / 15 GB NVMe), €7.99 (s1-2), €15.99 (s2-4), €31.99 (s4-8); also by the hour. Prices in EUR.
 - Full reference: https://0x.cloud/llms-full.txt, OpenAPI: https://0x.cloud/v1/openapi.json
 
 This package is a thin stdio bridge for clients that can only start local MCP servers. It has no tools of its own: it forwards every JSON-RPC message to the remote server with your key, so the tools are always the server's.
@@ -13,7 +17,7 @@ This package is a thin stdio bridge for clients that can only start local MCP se
 
 - Clients with MCP authorization (OAuth) need no key: give them the URL and sign in.
 - The person has an account: the account area, section "API and MCP", creates a key with the scopes, spend limit and expiry they choose.
-- No account yet: an agent opens one for a person with `POST https://0x.cloud/v1/signup {"email": "<the person's email>"}` and gets a key once; the person confirms the email from the letter.
+- No account yet: the agent opens one with `POST https://0x.cloud/v1/signup {"email": "<the person's email>"}` and gets a key once. The person only opens the one letter, ticks one box to accept the Terms and either pays by the link or lets the agent pay in crypto itself (`POST /v1/topups` with `pay_currency` and `network` returns an address and the amount).
 
 Ask only for the scopes the task needs: `servers.*` can delete servers and run commands as root.
 
@@ -28,8 +32,6 @@ claude mcp add --transport http 0xcloud https://0x.cloud/v1/mcp
 ```
 
 Claude (claude.ai, Settings → Connectors → Add custom connector): URL `https://0x.cloud/v1/mcp`, then sign in.
-
-ChatGPT (Developer mode, add a connector by URL): `https://0x.cloud/v1/mcp`, sign in with OAuth.
 
 Cursor (`~/.cursor/mcp.json`):
 
@@ -95,7 +97,7 @@ Every key has scopes (`servers.read`, `servers.create`, `servers.exec`, `billing
 
 ## Always quote first
 
-`create_server` with `"dry_run": true` returns the exact USD price and a `pricing_fingerprint` valid for 10 minutes, and creates nothing. Show the price to the person; only after an explicit yes call `create_server` without `dry_run` with the unchanged fingerprint. `409 price_changed` means nothing was created: show the new quote and ask again. Plans with `is_auto_provision: false` are issued by a person: quote the same way, then `request_manual_server` with `accept_manual_issue: true`.
+`create_server` with `"dry_run": true` returns the exact price in EUR and a `pricing_fingerprint` valid for 10 minutes, and creates nothing. Show the price to the person; only after an explicit yes call `create_server` without `dry_run` with the unchanged fingerprint. `409 price_changed` means nothing was created: show the new quote and ask again. Plans with `is_auto_provision: false` are issued by a person: quote the same way, then `request_manual_server` with `accept_manual_issue: true`.
 
 ## Prompts to try
 
