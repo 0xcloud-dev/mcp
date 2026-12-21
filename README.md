@@ -1,10 +1,14 @@
 # 0x.cloud MCP
 
+[![0x.cloud MCP server on Glama](https://glama.ai/mcp/servers/0xcloud-dev/mcp/badges/score.svg)](https://glama.ai/mcp/servers/0xcloud-dev/mcp)
+
 Cloud VPS that an AI agent buys and runs by itself: plans and exact quotes, servers in Warsaw (Poland) with a public IPv4 and an IPv6 /64 each, a root shell without SSH, background jobs, files, firewall, snapshots, events to wait on, spend limits and approvals by the owner.
 
 - Remote MCP server: `https://0x.cloud/v1/mcp` (Streamable HTTP, JSON-RPC 2.0)
 - Sign-in: OAuth 2.1 (PKCE, dynamic client registration, refresh tokens) or an API key in `Authorization: Bearer`
 - Rules for agents: https://0x.cloud/AGENTS.md
+- Claude Code plugin with ready recipes (bots, sites, n8n): https://github.com/0xcloud-dev/0x-cloud-skill  
+  `claude plugin marketplace add 0xcloud-dev/0x-cloud-skill && claude plugin install 0x-cloud@0x-cloud`
 
 No setup at all: an agent with a terminal needs only the phrase "buy me a server on 0x.cloud, read https://0x.cloud/AGENTS.md" and the plain REST API. MCP is optional.
 
