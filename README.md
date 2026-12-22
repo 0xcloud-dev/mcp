@@ -35,12 +35,6 @@ Claude Code:
 claude mcp add --transport http 0xcloud https://0x.cloud/v1/mcp
 ```
 
-Or the Claude Code plugin with deploy skills ([0xcloud-dev/0x-cloud-skill](https://github.com/0xcloud-dev/0x-cloud-skill)):
-
-```
-claude plugin marketplace add 0xcloud-dev/0x-cloud-skill && claude plugin install 0x-cloud@0x-cloud
-```
-
 Claude (claude.ai, Settings → Connectors → Add custom connector): URL `https://0x.cloud/v1/mcp`, then sign in.
 
 Cursor (`~/.cursor/mcp.json`):
